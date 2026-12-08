@@ -20,20 +20,34 @@
                     <div class="brand-usaha">Street Coffee Tambak Boyo</div>
                 </div>
 
-                <nav class="sidebar-nav flex-grow-1">
-                    <a href="{{ route('menu.index') }}" @class(['nav-item-link', 'active' => request()->routeIs('menu.*')]) @if (request()->routeIs('menu.*')) aria-current="page" @endif>
-                        <i class="bi bi-cup-hot"></i>
-                        <span>Kelola Menu</span>
+                <nav class="sidebar-nav flex-grow-1 d-flex flex-column gap-1">
+                    <a href="{{ route('transaksi.index') }}" @class(['nav-item-link', 'active' => request()->routeIs('transaksi.*')]) @if (request()->routeIs('transaksi.*')) aria-current="page" @endif>
+                        <i class="bi bi-receipt"></i>
+                        <span>Transaksi</span>
                     </a>
+                    @if (auth()->user()?->role === 'admin')
+                        <a href="{{ route('menu.index') }}" @class(['nav-item-link', 'active' => request()->routeIs('menu.*')]) @if (request()->routeIs('menu.*')) aria-current="page" @endif>
+                            <i class="bi bi-cup-hot"></i>
+                            <span>Kelola Menu</span>
+                        </a>
+                    @endif
                 </nav>
 
                 @auth
                     <div class="sidebar-profil">
-                        <i class="bi bi-person-circle"></i>
-                        <div>
-                            <div class="fw-semibold">{{ auth()->user()->nama_lengkap }}</div>
-                            <div class="text-body-secondary text-capitalize">{{ auth()->user()->role }}</div>
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-person-circle"></i>
+                            <div class="text-truncate">
+                                <div class="fw-semibold text-truncate">{{ auth()->user()->nama_lengkap }}</div>
+                                <div class="text-body-secondary text-capitalize">{{ auth()->user()->role }}</div>
+                            </div>
                         </div>
+                        <form method="POST" action="{{ route('logout') }}" class="mt-3">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+                                <i class="bi bi-box-arrow-right me-1"></i>Logout
+                            </button>
+                        </form>
                     </div>
                 @endauth
             </div>
