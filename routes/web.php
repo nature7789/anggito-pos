@@ -1,10 +1,27 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MenuController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
 });
 
-Route::resource('menu', MenuController::class)->except('show');
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/', function () {
+        return redirect(Auth::user()->role === 'admin' ? '/menu' : '/transaksi');
+    });
+
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('menu', MenuController::class)->except('show');
+    });
+
+    Route::middleware('role:admin,kasir')->group(function () {
+        Route::view('/transaksi', 'transaksi.index')->name('transaksi.index');
+    });
+});

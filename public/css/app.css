@@ -115,15 +115,12 @@
 }
 
 .sidebar-profil {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
     padding: 1rem 1.25rem;
     border-top: 1px solid #F2F2F2;
     font-size: 0.875rem;
 }
 
-.sidebar-profil .bi {
+.sidebar-profil .bi-person-circle {
     font-size: 1.75rem;
     color: #4169E1;
 }
@@ -183,6 +180,19 @@
 
 .form-panel {
     max-width: 640px;
+}
+
+.halaman-tengah {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.5rem 1rem;
+}
+
+.kartu-login {
+    width: 100%;
+    max-width: 400px;
 }
 
 .toast-sukses {
