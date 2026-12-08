@@ -1,0 +1,191 @@
+:root {
+    --bs-body-bg: #FFFFF0;
+    --bs-body-color: #000000;
+    --bs-body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bs-primary: #4169E1;
+    --bs-primary-rgb: 65, 105, 225;
+    --bs-link-color: #4169E1;
+    --bs-link-color-rgb: 65, 105, 225;
+    --bs-link-hover-color: #3457C9;
+    --bs-link-hover-color-rgb: 52, 87, 201;
+    --bs-success: #28A745;
+    --bs-success-rgb: 40, 167, 69;
+    --bs-danger: #DC3545;
+    --bs-danger-rgb: 220, 53, 69;
+    --bs-warning: #F0A23B;
+    --bs-warning-rgb: 240, 162, 59;
+}
+
+.btn-primary {
+    --bs-btn-bg: #4169E1;
+    --bs-btn-border-color: #4169E1;
+    --bs-btn-hover-bg: #3457C9;
+    --bs-btn-hover-border-color: #3457C9;
+    --bs-btn-active-bg: #2E4DB3;
+    --bs-btn-active-border-color: #2E4DB3;
+    --bs-btn-disabled-bg: #4169E1;
+    --bs-btn-disabled-border-color: #4169E1;
+    --bs-btn-focus-shadow-rgb: 65, 105, 225;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #4169E1;
+    --bs-btn-border-color: #4169E1;
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: #4169E1;
+    --bs-btn-hover-border-color: #4169E1;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: #3457C9;
+    --bs-btn-active-border-color: #3457C9;
+    --bs-btn-disabled-color: #4169E1;
+    --bs-btn-disabled-border-color: #4169E1;
+    --bs-btn-focus-shadow-rgb: 65, 105, 225;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #A0B4F0;
+    box-shadow: 0 0 0 0.25rem rgba(65, 105, 225, 0.25);
+}
+
+.sidebar {
+    --bs-offcanvas-width: 260px;
+    background-color: #FFFFFF !important;
+    border-right: 1px solid #F2F2F2;
+}
+
+.sidebar .offcanvas-body {
+    flex-grow: 1;
+}
+
+@media (min-width: 992px) {
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        width: 260px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+}
+
+.sidebar-brand {
+    padding: 1.5rem 1.25rem;
+}
+
+.brand-logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #4169E1;
+}
+
+.brand-usaha {
+    font-size: 0.875rem;
+    color: #6C757D;
+}
+
+.sidebar-nav {
+    padding: 0 0.75rem;
+}
+
+.nav-item-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1rem;
+    border-radius: 0.5rem;
+    color: #000000;
+    text-decoration: none;
+}
+
+.nav-item-link:hover {
+    background-color: #F2F2F2;
+    color: #000000;
+}
+
+.nav-item-link.active {
+    background-color: #4169E1;
+    color: #FFFFFF;
+}
+
+.nav-item-link:focus-visible {
+    outline: 2px solid #4169E1;
+    outline-offset: 2px;
+}
+
+.sidebar-profil {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid #F2F2F2;
+    font-size: 0.875rem;
+}
+
+.sidebar-profil .bi {
+    font-size: 1.75rem;
+    color: #4169E1;
+}
+
+.konten {
+    min-width: 0;
+}
+
+.header-mobile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #F2F2F2;
+}
+
+.card-panel {
+    background-color: #FFFFFF;
+    border: 1px solid #F2F2F2;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.card-panel .table {
+    --bs-table-bg: #FFFFFF;
+    --bs-table-border-color: #F2F2F2;
+}
+
+.card-panel .table thead th {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.kolom-no {
+    width: 64px;
+}
+
+.badge-kategori {
+    background-color: #F2F2F2;
+    color: #000000;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.filter-kategori .nav-link {
+    background-color: #FFFFFF;
+    border: 1px solid #F2F2F2;
+    color: #000000;
+}
+
+.filter-kategori .nav-link.active {
+    background-color: #4169E1;
+    border-color: #4169E1;
+    color: #FFFFFF;
+}
+
+.form-panel {
+    max-width: 640px;
+}
+
+.toast-sukses {
+    background-color: #FFFFFF;
+    border-left: 4px solid #28A745;
+}
