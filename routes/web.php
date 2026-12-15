@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\TransaksiController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,6 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:admin,kasir')->group(function () {
-        Route::view('/transaksi', 'transaksi.index')->name('transaksi.index');
+        Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
     });
 });
