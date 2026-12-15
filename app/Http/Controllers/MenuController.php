@@ -55,6 +55,10 @@ class MenuController extends Controller
 
     public function destroy(Menu $menu): RedirectResponse
     {
+        if ($menu->detailTransaksi()->exists()) {
+            return redirect()->route('menu.index')->with('error', 'Menu tidak dapat dihapus karena sudah pernah ditransaksikan');
+        }
+
         $menu->delete();
 
         return redirect()->route('menu.index')->with('success', 'Menu berhasil dihapus');

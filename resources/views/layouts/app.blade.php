@@ -67,15 +67,26 @@
         </div>
     </div>
 
-    @if (session('success'))
+    @if (session('success') || session('error'))
         <div class="toast-container position-fixed top-0 end-0 p-3">
-            <div class="toast toast-sukses" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="3000">
-                <div class="toast-body d-flex align-items-center gap-2">
-                    <i class="bi bi-check-circle text-success"></i>
-                    <span>{{ session('success') }}</span>
-                    <button type="button" class="btn-close ms-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+            @if (session('success'))
+                <div class="toast toast-sukses" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="3000">
+                    <div class="toast-body d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle text-success"></i>
+                        <span>{{ session('success') }}</span>
+                        <button type="button" class="btn-close ms-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+                    </div>
                 </div>
-            </div>
+            @endif
+            @if (session('error'))
+                <div class="toast toast-gagal" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="5000">
+                    <div class="toast-body d-flex align-items-center gap-2">
+                        <i class="bi bi-x-circle text-danger"></i>
+                        <span>{{ session('error') }}</span>
+                        <button type="button" class="btn-close ms-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+                    </div>
+                </div>
+            @endif
         </div>
     @endif
 

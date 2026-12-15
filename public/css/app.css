@@ -237,3 +237,34 @@
     background-color: #FFFFFF;
     border-left: 4px solid #28A745;
 }
+
+.toast-gagal {
+    background-color: #FFFFFF;
+    border-left: 4px solid #DC3545;
+}
+
+.struk {
+    max-width: 420px;
+}
+
+@media print {
+    .sidebar,
+    .header-mobile,
+    .toast-container {
+        display: none !important;
+    }
+
+    body {
+        background-color: #FFFFFF !important;
+    }
+
+    .konten main {
+        padding: 0 !important;
+    }
+
+    .struk {
+        max-width: 100%;
+        border: none;
+        box-shadow: none;
+    }
+}
