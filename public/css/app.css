@@ -178,6 +178,44 @@
     color: #FFFFFF;
 }
 
+.kartu-menu {
+    display: block;
+    padding: 1rem;
+    text-align: left;
+    background-color: #FFFFFF;
+    border: 1px solid #F2F2F2;
+    border-radius: 0.75rem;
+    color: #000000;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.kartu-menu:hover {
+    border-color: #4169E1;
+}
+
+.kartu-menu:focus-visible {
+    border-color: #4169E1;
+    outline: 2px solid #4169E1;
+    outline-offset: 2px;
+}
+
+.harga-menu {
+    font-weight: 700;
+    color: #4169E1;
+}
+
+.total-keranjang {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+@media (min-width: 992px) {
+    .panel-keranjang {
+        position: sticky;
+        top: 1.5rem;
+    }
+}
+
 .form-panel {
     max-width: 640px;
 }
