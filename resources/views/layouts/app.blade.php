@@ -30,6 +30,10 @@
                             <i class="bi bi-cup-hot"></i>
                             <span>Kelola Menu</span>
                         </a>
+                        <a href="{{ route('laporan.index') }}" @class(['nav-item-link', 'active' => request()->routeIs('laporan.*')]) @if (request()->routeIs('laporan.*')) aria-current="page" @endif>
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Laporan</span>
+                        </a>
                     @endif
                 </nav>
 

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\TransaksiController;
 use Illuminate\Support\Facades\Auth;
@@ -20,6 +21,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:admin')->group(function () {
         Route::resource('menu', MenuController::class)->except('show');
+        Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
     });
 
     Route::middleware('role:admin,kasir')->group(function () {
