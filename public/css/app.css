@@ -268,3 +268,56 @@
         box-shadow: none;
     }
 }
+
+@media print {
+    @page laporan {
+        size: A4;
+        margin: 15mm 12mm;
+    }
+
+    .laporan-cetak {
+        page: laporan;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        color: #000000;
+        font-size: 10.5pt;
+    }
+
+    .laporan-cetak .h3 {
+        font-size: 16pt;
+    }
+
+    .laporan-cetak .h5,
+    .laporan-cetak .fs-5 {
+        font-size: 12pt;
+    }
+
+    .laporan-cetak .text-body-secondary {
+        color: #333333 !important;
+    }
+
+    .laporan-cetak .table {
+        --bs-table-border-color: #CCCCCC;
+        font-size: 10pt;
+    }
+
+    .laporan-cetak thead {
+        display: table-header-group;
+    }
+
+    .laporan-cetak tfoot {
+        display: table-row-group;
+    }
+
+    .laporan-cetak tr,
+    .laporan-cetak header {
+        break-inside: avoid;
+    }
+
+    .laporan-cetak h2 {
+        break-after: avoid;
+    }
+}

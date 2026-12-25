@@ -15,11 +15,16 @@
         ];
     @endphp
 
-    <div class="mb-4">
-        <h1 class="h3 fw-bold mb-1">Laporan Penjualan</h1>
-        <div class="text-body-secondary">
-            Periode {{ ['hari' => 'harian', 'minggu' => 'mingguan', 'bulan' => 'bulanan'][$periode] }}: <span class="fw-semibold text-body">{{ $laporan['label'] }}</span>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Laporan Penjualan</h1>
+            <div class="text-body-secondary">
+                Periode {{ ['hari' => 'harian', 'minggu' => 'mingguan', 'bulan' => 'bulanan'][$periode] }}: <span class="fw-semibold text-body">{{ $laporan['label'] }}</span>
+            </div>
         </div>
+        <a href="{{ route('laporan.cetak', $periode === 'bulan' ? ['periode' => 'bulan', 'bulan' => $bulan, 'tahun' => $tahun] : ['periode' => $periode, 'tanggal' => $tanggal]) }}" target="_blank" rel="noopener" class="btn btn-outline-primary">
+            <i class="bi bi-file-earmark-pdf me-1"></i>Ekspor PDF
+        </a>
     </div>
 
     @if ($errors->any())
