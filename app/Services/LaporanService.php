@@ -46,6 +46,20 @@ class LaporanService
         ];
     }
 
+    public function dashboard(Carbon $sekarang): array
+    {
+        [$awalHari, $akhirHari] = $this->rentang('hari', $sekarang);
+        [$awalBulan, $akhirBulan] = $this->rentang('bulan', $sekarang);
+
+        return [
+            'hari_ini' => $this->ringkasan($awalHari, $akhirHari),
+            'bulan_ini' => $this->ringkasan($awalBulan, $akhirBulan),
+            'tujuh_hari' => $this->rekapPerTanggal($awalHari->copy()->subDays(6), $akhirHari),
+            'menu_terlaris' => $this->rekapPerMenu($awalBulan, $akhirBulan, 5),
+            'label_bulan' => $this->label('bulan', $awalBulan, $akhirBulan),
+        ];
+    }
+
     public function rentang(string $periode, Carbon $acuan): array
     {
         return match ($periode) {

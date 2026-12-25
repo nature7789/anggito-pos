@@ -21,6 +21,12 @@
                 </div>
 
                 <nav class="sidebar-nav flex-grow-1 d-flex flex-column gap-1">
+                    @if (auth()->user()?->role === 'admin')
+                        <a href="{{ route('dashboard') }}" @class(['nav-item-link', 'active' => request()->routeIs('dashboard')]) @if (request()->routeIs('dashboard')) aria-current="page" @endif>
+                            <i class="bi bi-speedometer2"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    @endif
                     <a href="{{ route('transaksi.index') }}" @class(['nav-item-link', 'active' => request()->routeIs('transaksi.*')]) @if (request()->routeIs('transaksi.*')) aria-current="page" @endif>
                         <i class="bi bi-receipt"></i>
                         <span>Transaksi</span>
